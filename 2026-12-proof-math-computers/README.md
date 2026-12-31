@@ -25,7 +25,6 @@ It then examines three core paradigms—Automated Theorem Proving (**ATP**), **S
 - [`slides.pdf`](./slides.pdf) — Compiled presentation slides
 - [`main.tex`](./main.tex) — LaTeX/Beamer source (`metropolis` theme)
 - [`logo.png`](./logo.png) — Title page logo asset
-- [`notes-fa/`](./notes-fa/) — Persian companion note covering formal definitions (*proof checking*, *proof checker vs. ATP*, *proof assistants*, *proof objects*, and criteria for trusting machine-checked proofs), based on Barendregt & Geuvers, *Proof-Assistants Using Dependent Type Systems*
 - [`agda-demo/`](./agda-demo/) — Agda source file(s) from the live demo
 
 ## Building from Source
