@@ -9,7 +9,7 @@
 
 ## Context & Abstract
 
-This presentation was prepared for a course on **epistemic logic**—a branch of modal logic with broad applications in computer science, cognitive science, and linguistics. While epistemic logic formally models *knowledge* and reasoning about it, it immediately raises a foundational philosophical question: *what is knowledge itself?*
+This presentation was prepared for a course on **epistemic logic** - a branch of modal logic with broad applications in computer science, cognitive science, and linguistics. While epistemic logic formally models *knowledge* and reasoning about it, it immediately raises a foundational philosophical question: *what is knowledge itself?*
 
 The talk reviews the classical **Justified True Belief (JTB)** definition (along with Chisholm's and Ayer's related formulations), introduces Gettier's two preliminary principles (fallibilism of justification and closure under logical entailment), walks through both counterexamples (the job/ten coins case and the Ford/Barcelona case), compares them side by side, and outlines the post-Gettier problem.
 
