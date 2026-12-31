@@ -1,0 +1,714 @@
+\documentclass[10pt]{beamer}
+
+\usetheme[numbering=fraction]{metropolis}
+\metroset{block=fill}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage{stmaryrd}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\setbeamertemplate{frame footer}{\insertsection}
+
+\title{Proof, Mathematics, and Computers}
+\subtitle{From Leibniz's Vision to Interactive Theorem Proving}
+\author{Hadi Nasr}
+\addtobeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west, xshift=0.88cm, yshift=2.8cm]
+            at (current page.south west)
+            {\includegraphics[width=1.1cm]{logo.png}};
+    \end{tikzpicture}
+}{}
+
+\institute{\vspace{1.4cm}
+Shahid Beheshti University \\
+Faculty of Mathematical Sciences\\
+Department of Mathematics\\
+Supervisor: Dr.\ Morteza Moniri
+}
+\date{December 21, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+%============================================================
+\section{1. From Leibniz to Church and Turing}
+
+\begin{frame}{The Opening Question}
+\begin{block}{A Shared Problem in Mathematics and Engineering}
+  Suppose a mathematician publishes a \textbf{400-page proof} of a deep theorem, or engineers deploy the \textbf{flight-control software} of a rocket.
+\end{block}
+
+\vspace{0.35cm}
+\begin{itemize}
+  \item How can we be \emph{certain} that a subtle error on page 217---or a rare edge case in line 50,000---does not invalidate the entire result?
+  \vspace{0.2cm}
+  \item Human peer review and software testing are invaluable, yet both are inherently \textbf{fallible}.
+  \vspace{0.2cm}
+  \item \textbf{Core question}: Can we turn \emph{reasoning} and \emph{verification} into a mechanical, formally checkable process?
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Leibniz's Vision of a Universal Calculus (17th Century)}
+Gottfried Wilhelm Leibniz envisioned mechanizing rigorous reasoning around \textbf{two central ideas}:
+
+\vspace{0.2cm}
+\begin{enumerate}
+  \item \textbf{Characteristica Universalis} (Universal Symbolic Language):
+    A precise, unambiguous notation for representing concepts and propositions.
+  \vspace{0.15cm}
+  \item \textbf{Calculus Ratiocinator} (Calculus of Reasoning):
+    A mechanical calculus for deriving valid conclusions strictly by symbol manipulation.
+\end{enumerate}
+
+\vspace{0.15cm}
+\begin{itemize}
+  \item Leibniz linked both ideas to his broader project of a \textbf{\textit{Scientia Generalis}} (a systematic encyclopedia and ``alphabet of human thoughts'').
+\end{itemize}
+
+\vspace{0.15cm}
+\begin{quote}
+  ``When controversies arise, there will be no more need of disputation between two philosophers than between two calculators \dots\ Let us simply say: \textbf{\textit{Calculemus!}} (Let us calculate!)''
+  \hfill \scriptsize\textit{(translated from Leibniz's Latin)}
+\end{quote}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Algebraic Logic: George Boole (1847--1854)}
+\textbf{Treating Logic Algebraically}
+\begin{itemize}
+  \item In \textit{The Mathematical Analysis of Logic} (1847) and \textit{The Laws of Thought} (1854), Boole introduced an algebraic calculus of \textbf{classes}:
+    \begin{itemize}
+      \item $1$: universal class,\quad $0$: empty class,\quad $xy$: intersection,\quad $1-x$: complement.
+    \end{itemize}
+  \vspace{0.15cm}
+  \item He also gave an algebraic treatment of hypothetical propositions---a crucial precursor to modern propositional logic (later refined into truth-functional logic by Peirce, Schr\"oder, Post, and others).
+  \vspace{0.15cm}
+  \item \textbf{Long-term legacy}:
+    \begin{itemize}
+      \item Mathematical basis of switching circuits in \textbf{Shannon's 1937 thesis} (published 1938).
+      \item Foundation of the Boolean formalism underlying modern \textbf{SAT solvers}.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Quantification and Formal Systems: Frege (1879)}
+\textbf{The Birth of Modern Mathematical Logic}
+\begin{itemize}
+  \item In \textit{Begriffsschrift} (1879), Gottlob Frege developed a rigorous formal calculus with predicates, relations, \textbf{quantifiers}, explicit axioms, and syntactic rules of inference.
+  \vspace{0.15cm}
+  \item His system included \textbf{higher-order quantification} (over functions and concepts); \emph{first-order logic} emerged gradually as an isolated system through independent work of \textbf{C.\ S.\ Peirce}, Skolem, and Hilbert--Ackermann (1928).
+\end{itemize}
+
+\vspace{0.2cm}
+\begin{alertblock}{A Foundational Crisis --- and a Seed for Later}
+  In 1902, \textbf{Russell's Paradox} exposed an inconsistency in Frege's higher-order system. To block such paradoxes, Russell introduced \textbf{Type Theory}---an early conceptual precursor to the type theories underlying modern proof assistants such as Agda, Rocq, and Lean.
+\end{alertblock}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Hilbert's Program and Related Foundational Problems}
+\textbf{Core of Hilbert's Program (1920s, rooted in his 1900 Second Problem)}
+\begin{enumerate}
+  \item \textbf{Formalization}: Axiomatize classical mathematics within explicit formal systems.
+  \item \textbf{Finitary Consistency}: Prove, using only secure \emph{finitary} methods, that formalized arithmetic is consistent ($\mathrm{PA} \nvdash \bot$).
+\end{enumerate}
+
+\vspace{0.25cm}
+\textbf{Closely Related Foundational Questions}
+\begin{itemize}
+  \item \textbf{Syntactic Completeness of a Theory $T$}:
+    For every sentence $\varphi$ in the language of $T$, does $T \vdash \varphi$ or $T \vdash \neg\varphi$?
+  \vspace{0.15cm}
+  \item \textbf{The \emph{Entscheidungsproblem} (Hilbert \& Ackermann, 1928)}:
+    Is there a mechanical procedure to decide, in finite time, whether an arbitrary first-order formula $\varphi$ is \emph{universally valid}?
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{G\"odel's Incompleteness Theorems (1931)}
+Kurt G\"odel revealed fundamental limitations of Hilbert's program for any consistent, effectively axiomatized formal theory $T$ strong enough to express basic arithmetic (e.g., $\mathrm{PA}$):
+\begin{block}{First Incompleteness Theorem (G\"odel 1931; Rosser 1936)}
+  $T$ is \textbf{syntactically incomplete}: there exists an arithmetic sentence $R_T$ such that
+  \[
+    T \nvdash R_T \quad \text{and} \quad T \nvdash \neg R_T.
+  \]
+  {\footnotesize\textit{(G\"odel's 1931 proof assumed $\omega$-consistency for $G_T$; Rosser weakened this to plain consistency.)}}
+\end{block}
+
+
+\begin{block}{Second Incompleteness Theorem}
+  $T$ cannot prove its own standard consistency statement: $T \nvdash \mathrm{Con}(T)$.\\
+  {\footnotesize This obstructs Hilbert's original program \emph{provided} accepted finitary methods are formalizable in $\mathrm{PA}$. (Gentzen, 1936, later proved $\mathrm{Con}(\mathrm{PA})$ using transfinite induction up to $\varepsilon_0$.)}
+\end{block}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{What G\"odel Did \emph{Not} Destroy (1/2)}
+\begin{alertblock}{Common Misconception}
+  Incompleteness does \textbf{not} mean computers cannot check proofs or decide useful fragments of mathematics!
+\end{alertblock}
+
+\vspace{0.25cm}
+\begin{enumerate}
+  \item \textbf{Proof Checking is Decidable} (for effectively axiomatized systems):
+    \[
+      \boxed{\text{Proof Checking (Decidable)} \;\neq\; \text{Theorem Finding}}
+    \]
+    Given a finite formal proof $\pi$ of $\varphi$, verifying every step is purely mechanical.
+    $\implies$ \textbf{Foundation of Interactive Theorem Provers (ITPs).}
+  \vspace{0.2cm}
+  \item \textbf{Many Important Theories are Decidable}:
+    \begin{itemize}
+      \item Propositional logic;
+      \item \textbf{Presburger arithmetic} (1929): $(\mathbb{N}, +)$ without multiplication;
+      \item \textbf{Real Closed Fields} (Tarski): first-order theory of $(\mathbb{R}, +, \cdot, <)$.
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{What G\"odel Did \emph{Not} Destroy (2/2): Completeness of FOL}
+\begin{block}{G\"odel's Completeness Theorem (1929/1930)}
+  For first-order logic, semantic consequence and syntactic provability coincide:
+  \[
+    \Gamma \models \varphi \iff \Gamma \vdash \varphi.
+  \]
+\end{block}
+
+\vspace{0.2cm}
+\begin{itemize}
+  \item For an effectively axiomatized theory, theoremhood is \textbf{semi-decidable}: if $\varphi$ is valid, a complete search eventually finds a proof; if not, it may never terminate.
+    $\implies$ \textbf{Theoretical basis of Automated Theorem Provers (ATPs).}
+\end{itemize}
+
+\vspace{0.2cm}
+\renewcommand{\arraystretch}{1.25}
+\scriptsize
+\begin{center}
+\begin{tabular}{p{4.3cm} p{4.8cm}}
+\toprule
+\textbf{Completeness of FOL (1929/30)} & \textbf{Incompleteness of Theories (1931)} \\
+\midrule
+About the \emph{deductive system} of first-order logic ($\models \iff \vdash$). & About \emph{specific arithmetic theories} like $\mathrm{PA}$ ($\exists \varphi,\, T \nvdash \varphi$ and $T \nvdash \neg\varphi$). \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Undecidability: Church (1936) and Turing (1936--1937)}
+To settle the \emph{Entscheidungsproblem} negatively, logicians had to give a precise mathematical definition of an \textbf{``effective procedure'' (algorithm)}.
+
+\vspace{-0.15cm}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \begin{block}{Alonzo Church (1936)}
+      \textbf{$\lambda$-Calculus}
+      \begin{itemize}
+        \item Computation as pure function abstraction and application.
+        \item First negative solution to the \emph{Entscheidungsproblem}.
+        \item \emph{Legacy}: Theoretical basis of functional programming and (via typed $\lambda$-calculus, 1940) type-theoretic proof assistants.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    \begin{block}{Alan Turing (1936--1937)}
+      \textbf{Turing Machines}
+      \begin{itemize}
+        \item State-based mechanical model of symbol computation.
+        \item Undecidability of machine problems $\implies$ negative answer to \emph{Entscheidungsproblem}.
+        \item \emph{Legacy}: Foundations of computability theory and the Universal Turing Machine.
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{The Church--Turing Thesis and the Road Ahead}
+\begin{itemize}
+  \item \textbf{Mathematical Theorem}: Turing machines and the $\lambda$-calculus (along with G\"odel--Kleene recursive functions) define the \emph{exact same class} of computable functions.
+  \vspace{0.15cm}
+  \item \textbf{Church--Turing Thesis} (conceptual thesis, not a formal theorem): This formal class captures the intuitive notion of ``effectively computable.''
+\end{itemize}
+
+\vspace{0.25cm}
+\renewcommand{\arraystretch}{1.35}
+\begin{center}
+\begin{tabular}{p{4.6cm} p{4.6cm}}
+\toprule
+\textbf{What We Could Not Obtain} & \textbf{What We Gained} \\
+\midrule
+A general algorithm deciding the validity of every first-order formula (or a complete, self-verifying axiomatization of arithmetic). & A precise mathematical foundation for computation, computability, and the exact boundaries of automated search and verification. \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{frame}
+
+%============================================================
+%============================================================
+\section{2. ATP, Formal Methods, and Curry--Howard}
+
+\begin{frame}{Two Directions --- and a Structural Convergence}
+Once computers and formal calculi met in the mid-20th century, mathematics and computer science interacted along \textbf{two complementary directions}:
+
+\vspace{0.3cm}
+\begin{enumerate}
+  \item \textbf{Computers serving Mathematics}:
+    Can machines automatically \emph{search for proofs} or \emph{decide} logical formulas?
+    $\implies$ \textbf{ATP, SAT, and SMT solvers.}
+  \vspace{0.2cm}
+  \item \textbf{Mathematics serving Computers}:
+    Can formal logic prove that critical \emph{programs} satisfy their specifications?
+    $\implies$ \textbf{Formal Methods and Floyd--Hoare Logic.}
+  \vspace{0.2cm}
+  \item \textbf{The Conceptual Convergence}:
+    Are proofs and programs merely tools for each other---or are they linked by a deep \textbf{formal correspondence}?
+    $\implies$ \textbf{The Curry--Howard Correspondence.}
+\end{enumerate}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Computers Serving Math: Automated Theorem Proving (ATP)}
+\textbf{Goal}: Given axioms $\Gamma$ and a conjecture $\varphi$, let a machine \emph{find} a proof automatically.
+
+\vspace{-0.2cm}
+\begin{itemize}
+  \item \textbf{Theoretical basis}: G\"odel's Completeness Theorem, together with \emph{effective proof enumeration}, makes first-order validity \emph{semi-decidable}.
+  \vspace{0.12cm}
+  \item \textbf{Key breakthrough}: J.\ Alan Robinson's \textbf{Resolution Principle} and \textbf{Unification} (1965), later extended by superposition calculi for equality.
+  \vspace{0.12cm}
+  \item \textbf{Notable milestone}: McCune's \textbf{EQP} solved the \emph{Robbins Problem} (open since 1933; solved computationally in 1996, published 1997).
+  \vspace{0.12cm}
+  \item \textbf{Leading first-order provers}: \textbf{Vampire}, \textbf{E}.
+  \vspace{0.12cm}
+  \item \textbf{Practical limitations (standard first-order ATPs)}: Combinatorial search explosion; limited built-in support for induction and higher-order abstractions; difficulty discovering key lemmas autonomously.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Industrial Decision Engines: From SAT to SMT Solvers}
+Rather than searching all of mathematics, automated verification often targets \textbf{structured or decidable fragments}:
+
+\begin{block}{SAT Solvers (Propositional Satisfiability)}
+  Although SAT is \textbf{NP-complete} (Cook 1971; Levin 1973), solvers based on \textbf{DPLL} (1962, building on Davis--Putnam 1960) and \textbf{CDCL} (mid-1990s) often handle highly structured industrial instances with millions of variables.
+\end{block}
+
+
+\begin{block}{SMT Solvers (Satisfiability Modulo Theories)}
+  Combine a SAT engine with theory solvers - e.g., equality with uninterpreted functions (EUF), linear integer/real arithmetic (LIA/LRA), arrays - via architectures like \textbf{CDCL(T)} (\textbf{Z3}, \textbf{cvc5}).
+\vspace{-0.15cm}
+  \begin{itemize}
+    \item \footnotesize\textit{Decidable fragments} (e.g., Presburger arithmetic, real closed fields) admit complete decision procedures.
+    \item \footnotesize\textit{Undecidable extensions} (e.g., unrestricted first-order quantification with EUF, or nonlinear integer arithmetic) require incomplete/heuristic methods.
+  \end{itemize}
+\end{block}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Math Serving Computers: Dijkstra and Formal Methods}
+As software grew in scale and criticality---gaining urgency during the late-1960s \emph{Software Crisis}---testing alone proved insufficient:
+
+\vspace{0.2cm}
+\begin{quote}
+  ``Program testing can be used to show the \textbf{presence} of bugs, but never to show their \textbf{absence}!''
+  \hfill \scriptsize \\--- Edsger W.\ Dijkstra (\textit{Notes on Structured Programming}, 1969/1970)
+\end{quote}
+
+\vspace{0.25cm}
+\textbf{Formal Methods}: Treat programs and hardware designs as mathematical objects:
+\begin{itemize}
+  \item Express intended behavior as a precise \textbf{formal specification}.
+  \vspace{0.12cm}
+  \item Verify key properties mathematically---via \emph{model checking}, \emph{abstract interpretation}, or \emph{deductive verification}---complementing rather than merely replacing conventional testing.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Floyd--Hoare Logic: Proving Program Correctness}
+Introduced by \textbf{R.\ W.\ Floyd} (1967, for flowcharts) and axiomatized by \textbf{C.\ A.\ R.\ Hoare} (1969):
+
+
+\begin{block}{Hoare Triple}
+  \[
+    \{P\}\; C\; \{Q\}
+  \]
+\vspace{-0.80cm}
+  \begin{itemize}
+    \item \textbf{Partial correctness}: If precondition $P$ holds before executing command $C$ \emph{and $C$ terminates}, then postcondition $Q$ holds afterward.
+    \item \textbf{Total correctness}: Partial correctness $+$ proof that $C$ terminates.
+  \end{itemize}
+\end{block}
+
+\vspace{-0.15cm}
+\textbf{Example --- The While-Loop Rule} (requires finding a \emph{loop invariant} $I$):
+\[
+  \frac{\{I \land B\}\; C\; \{I\}}{\{I\}\; \mathbf{while}\; B\; \mathbf{do}\; C\; \{I \land \neg B\}}
+\]
+{\footnotesize\textit{Finding invariants requires mathematical insight; checking the resulting logical implications can often be automated.}}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Deductive Verification in Practice --- and Its Trust Boundary}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node[draw, rounded corners, fill=black!5, text width=2.6cm, align=center, font=\scriptsize] (prog)
+    {\textbf{Program + Spec}\\(Pre/Post, Invariants)};
+  \node[draw, rounded corners, fill=black!5, text width=2.6cm, align=center, font=\scriptsize] (vcg) at (3.55,0)
+    {\textbf{VC Generator}\\(Hoare / WP Calculus)};
+  \node[draw, rounded corners, fill=black!5, text width=2.6cm, align=center, font=\scriptsize] (smt) at (7.1,0)
+    {\textbf{SMT / ATP Solver}\\(Z3, cvc5, Vampire)};
+  \draw[->, thick] (prog) -- (vcg);
+  \draw[->, thick] (vcg) -- (smt);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+\begin{itemize}
+  \item Used in modern deductive verifiers such as \textbf{Dafny}, \textbf{Why3}, and \textbf{Frama-C}.
+\end{itemize}
+
+\vspace{0.2cm}
+\begin{alertblock}{What Formal Verification Guarantees --- and What It Does Not}
+  Verification proves correctness relative to a \textbf{formal specification}, \textbf{language semantics}, and \textbf{trusted tools} (VC generator, solver, compiler). It does not guarantee that the specification matches real-world intent or that the deployed binary matches the verified model.
+\end{alertblock}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{The Conceptual Convergence: Curry--Howard Correspondence}
+Three independent strands---combinatory logic / $\lambda$-calculus, intuitionistic logic (BHK interpretation), and type systems---converged into a deep structural correspondence:
+
+\vspace{0.2cm}
+\begin{itemize}
+  \item \textbf{Haskell Curry} (1934 early observation; made explicit with Feys, 1958): Types of basic combinators ($K, S$) match the axioms of Hilbert-style implicational logic.
+  \vspace{0.12cm}
+  \item \textbf{William A.\ Howard} (manuscript 1969, published 1980): Extended the isomorphism to typed $\lambda$-terms and \textbf{intuitionistic natural deduction} (building on the constructive BHK tradition, alongside N.\ G.\ de Bruijn's independent \textit{Automath}, 1968).
+\end{itemize}
+
+\vspace{0.18cm}
+\begin{block}{Propositions as Types, Proofs as Programs}
+  Within a constructive logic and its corresponding type system, proving a proposition $A$ amounts to constructing a well-typed term (program) $t : A$.
+\end{block}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{The Curry--Howard Dictionary (Propositional Level)}
+\renewcommand{\arraystretch}{1.26}
+\small
+\begin{center}
+\begin{tabular}{p{4.6cm} p{5.0cm}}
+\toprule
+\textbf{Intuitionistic Propositional Logic} & \textbf{Simply Typed $\lambda$-Calculus (with $\times, +, \mathbf{0}$)} \\
+\midrule
+Proposition $A$ & Type $A$ \\
+Proof $t$ of $A$ & Program / Term $t : A$ \\
+Implication $A \to B$ & Function type $A \to B$ \\
+Conjunction $A \land B$ & Product (pair) type $A \times B$ \\
+Disjunction $A \lor B$ & Sum (tagged union) type $A + B$ \\
+Falsehood $\bot$ & Empty type $\mathbf{0}$ (uninhabited) \\
+Proof normalization (natural deduction) & Program evaluation ($\beta$-reduction) \\
+\textbf{Proof checking} & \textbf{Type checking} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.15cm}
+\centering\footnotesize
+\textbf{Next step}: How do we extend this correspondence to $\forall$, $\exists$, and full mathematics?\\
+One powerful extension $\implies$ \textbf{Dependent Type Theory!}
+\end{frame}
+%============================================================
+%============================================================
+%============================================================
+\section{3. Interactive Theorem Provers, Dependent Types, and AI}
+
+\begin{frame}{Why Interactive Theorem Provers (ITPs)?}
+ATPs and SMT solvers excel at \emph{local automation}, but large mathematical theories and critical systems require \textbf{human--machine collaboration}:
+
+\vspace{0.2cm}
+\begin{itemize}
+  \item \textbf{Human role}: Provides high-level proof architecture, definitions, abstractions, invariants, and key lemmas.
+  \vspace{0.12cm}
+  \item \textbf{Machine role}: Tracks proof state, automates routine steps, and \emph{mechanically verifies every inference}.
+\end{itemize}
+
+\vspace{0.18cm}
+\begin{block}{Landmark Formalizations and Verified Systems}
+  \begin{itemize}\footnotesize
+    \item \textbf{Mathematics}: Four Color Theorem (original proof: Appel \& Haken, 1976; Gonthier's formalization, 2005/2008, Coq---now Rocq); Odd Order Theorem (2012, Coq); Kepler Conjecture / \textit{Flyspeck} (2014/2017, HOL Light \& Isabelle); Liquid Tensor Experiment (2022) and \texttt{mathlib} (Lean).
+    \item \textbf{Systems}: \textbf{CompCert} verified C compiler (Coq); \textbf{seL4} verified OS microkernel (Isabelle/HOL); verified cryptographic code generated by \textbf{Fiat-Crypto} (Coq, integrated into BoringSSL/Chrome).
+  \end{itemize}
+\end{block}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{The Architecture of Trust: TCB, de Bruijn, and LCF}
+\textbf{Core question}: If an ITP has hundreds of thousands of lines of tactics, automation, and UI code, \emph{why should we trust its ``Yes''?}
+
+\vspace{-0.15cm}
+\textbf{Key principle}: Keep the \textbf{Trusted Computing Base (TCB)} small via two influential (and complementary) design approaches:
+
+\vspace{- 0.12cm}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{de Bruijn Criterion}
+      {\footnotesize (N.\ G.\ de Bruijn, \textit{Automath}, late 1960s)}
+      \begin{itemize}\footnotesize
+        \item Separate \emph{proof search} from \emph{proof checking}.
+        \item Produce an explicit \textbf{proof object} checked by a small, independent \textbf{kernel}.
+        \item \emph{Examples}: Rocq, Lean.\\
+          {\scriptsize\textit{(Agda uses explicit terms, but lacks a small separate kernel.)}}
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{LCF Architecture}
+      {\footnotesize (Stanford LCF 1972; Edinburgh LCF 1979)}
+      \begin{itemize}\footnotesize
+        \item Theorems belong to an \textbf{abstract data type} (\texttt{thm}) in ML.
+        \item Values of \texttt{thm} can \emph{only} be built via a small kernel of primitive inference rules.
+        \item \emph{Examples}: HOL Light, HOL4, Isabelle/HOL.
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Dependent Type Theory: Types That Depend on Values}
+To extend Curry--Howard beyond propositional logic, we allow \textbf{types to depend on values} (terms): a type family $B : A \to \mathcal{U}$.
+
+\vspace{0.2cm}
+\begin{itemize}
+  \item \textbf{Programming example --- Length-indexed vectors}: $\mathsf{Vec}\; A\; n$ is the type of lists of elements of $A$ with exact length $n : \mathbb{N}$.
+  \[
+    \mathsf{append} : \mathsf{Vec}\; A\; m \to \mathsf{Vec}\; A\; n \to \mathsf{Vec}\; A\; (m + n)
+  \]
+  {\footnotesize Length mismatches become \emph{compile-time type errors}.}
+  \vspace{0.15cm}
+  \item \textbf{Mathematical example --- Identity type}: For $x, y : A$, the type $x \equiv_A y$ represents the proposition ``$x$ equals $y$,'' indexed by the values $x$ and $y$.
+\end{itemize}
+
+\vspace{0.18cm}
+\begin{block}{Historical Foundations}
+  \textbf{Per Martin-L\"of}'s Intuitionistic Type Theory (\textbf{MLTT}, 1971--1984) and \textbf{Coquand \& Huet}'s \textbf{Calculus of Constructions} (1988), later extended with inductive types (\textbf{CIC}).
+\end{block}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Extending Curry--Howard to Quantifiers}
+With dependent types, constructive predicate logic fits directly into the type system:
+
+\vspace{-0.2cm}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{center}
+\begin{tabular}{p{4.3cm} p{5.3cm}}
+\toprule
+\textbf{Constructive Predicate Logic} & \textbf{Dependent Type Theory} \\
+\midrule
+Universal quantifier $\forall x \in A,\, P(x)$ &
+\textbf{Dependent function type ($\Pi$-type)}:
+$\displaystyle \prod_{x : A} P(x)$ \quad {\footnotesize (Agda: \texttt{(x : A) $\to$ P x})} \\
+\midrule
+Existential quantifier $\exists x \in A,\, P(x)$ &
+\textbf{Dependent pair type ($\Sigma$-type)}:
+$\displaystyle \sum_{x : A} P(x)$ \quad {\footnotesize (pair $(a:A, p:P(a))$)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{-0.18cm}
+\begin{itemize}\footnotesize
+  \item A proof of $\forall x \in A,\, P(x)$ is a func. mapping any input $a : A$ to a proof of $P(a)$.
+  \item A constructive proof of $\exists x \in A,\, P(x)$ provides an explicit \textbf{witness} $a : A$ together with a proof $p : P(a)$.
+  \item \textit{Note}: Systems with a separate \texttt{Prop} universe (such as Rocq and Lean) distinguish propositional existentials (\texttt{Exists} in \texttt{Prop}) from computational $\Sigma$-types in \texttt{Type}.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Soundness Safeguards in the Logical Core}
+If arbitrary non-terminating programs were accepted as proofs, we could populate the empty type $\bot$ and make the logic \textbf{inconsistent}:
+\[
+  \texttt{loop : }\bot \qquad \texttt{loop = loop}
+\]
+
+\vspace{-0.12cm}
+To preserve \textbf{logical soundness} and \textbf{decidable type checking}, the logical core enforces four key safeguards:
+\begin{enumerate}\small
+  \item \textbf{Coverage (Exhaustiveness)}: Pattern matching must cover every constructor case.
+  \item \textbf{Termination}: Recursive definitions must be justified (e.g., structural or well-founded recursion).
+  \item \textbf{Strict Positivity}: Rejects negative self-reference in inductive types (e.g., \texttt{bad : (Bad $\to$ $\bot$) $\to$ Bad}) that can encode paradoxes.
+  \item \textbf{Universe Stratification}: Separates universe levels ($\mathcal{U}_0 : \mathcal{U}_1 : \dots$) to block \textbf{Girard's Paradox} (1972) from $\mathrm{Type} : \mathrm{Type}$.
+\end{enumerate}
+
+\vspace{-0.08cm}
+{\scriptsize\textit{Note: The surrounding environment (tactic languages or \texttt{partial} definitions in Lean) may allow general recursion, while keeping the logical core sound.}}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Landscape of Modern ITPs: A Theoretical Comparison}
+\scriptsize
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{3pt}
+\begin{center}
+\begin{tabular}{p{1cm} p{2.35cm} p{1.85cm} p{1.95cm} p{3cm}}
+\toprule
+\textbf{System} & \textbf{Logical Foundation} & \textbf{Logical Core / Style} & \textbf{Primary Proof Workflow} & \textbf{Notable Ecosystem Areas*} \\
+\midrule
+\textbf{Agda} & Intensional MLTT (+ inductive / cubical extensions) & Constructive (\texttt{Set} hierarchy; optional \texttt{--prop}) & Direct proof terms, pattern matching \& interactive holes & Teaching Curry--Howard, HoTT (\texttt{--without-K} / \texttt{--cubical}), PL theory \\
+\midrule
+\textbf{Rocq} & Calculus of Inductive Constructions (CIC) & Constructive core; classical optional in \texttt{Prop} & Tactic scripts (\texttt{Ltac}) synthesizing proof terms & Verified systems (CompCert, Fiat-Crypto), 4-Color Theorem, HoTT / UniMath \\
+\midrule
+\textbf{Lean 4} & CoC-style Dependent Type Theory (+ inductives, quotients) & Constructive core; classical axioms widely used in \texttt{mathlib} & Tactic scripts + fast functional metaprogramming & Unified math library (\texttt{mathlib}), hub for AI proving \\
+\midrule
+\textbf{Isabelle / HOL} & Higher-Order Logic (simple types, LCF kernel) & Classical & Structured proofs (\textbf{Isar}) + heavy automation & \textbf{Sledgehammer}, seL4 microkernel, AFP \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-0.15cm}
+{\tiny\textit{*These indicate prominent community strengths rather than exclusive boundaries of capability.}}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Design Trade-Off 1: Tactics vs.\ Direct Proof Terms}
+\begin{columns}[T, onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Tactic-Oriented (Rocq, Lean)}
+      \begin{itemize}\footnotesize
+        \item Users write high-level proof scripts (\texttt{intro}, \texttt{induction}, \texttt{simp}).
+        \vspace{0.1cm}
+        \item Tactics do \emph{not} bypass trust: behind the scenes they \textbf{synthesize an explicit proof term} verified by the kernel.
+        \vspace{0.1cm}
+        \item Often scales smoothly to very large mathematical libraries.
+      \end{itemize}
+    \end{block}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \begin{block}{Term-Oriented (Agda)}
+      \begin{itemize}\footnotesize
+        \item Users build the proof term directly via dependent pattern matching and interactive \textbf{holes}.
+        \vspace{0.1cm}
+        \item No separate tactic language is required to read or construct basic proofs.
+        \vspace{0.1cm}
+        \item Closely resembles functional programming with dependent types.
+      \end{itemize}
+    \end{block}
+  \end{column}
+\end{columns}
+
+\vspace{0.25cm}
+\begin{block}{Why Agda for Today's Demo?}
+  Its term-oriented workflow makes the Curry--Howard correspondence, pattern matching, induction, and termination checks \textbf{directly visible} on screen.
+\end{block}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Design Trade-Off 2: The \texttt{Prop} vs.\ \texttt{Type}/\texttt{Set} Distinction}
+How should an ITP treat \emph{proofs of propositions} compared to \emph{computational data}?
+
+\vspace{0.18cm}
+\begin{itemize}\small
+  \item \textbf{Lean (\texttt{Prop})}: \texttt{Prop} is \textbf{definitionally proof-irrelevant} (any two proofs of $P : \texttt{Prop}$ are definitionally equal) and erased at runtime. Axioms in \texttt{Prop} do not block computation in \texttt{Type}; however, definitional UIP makes standard Lean unsuitable for HoTT.
+  \vspace{0.14cm}
+  \item \textbf{Rocq (\texttt{Prop} vs.\ \texttt{SProp})}: \texttt{Prop} is impredicative and erased upon extraction, but proof irrelevance is \emph{not} definitional by default (available as an axiom, or definitionally via \texttt{SProp}). Its \texttt{Type} hierarchy supports HoTT (\textit{UniMath}, \textit{HoTT/Coq}).
+  \vspace{0.14cm}
+  \item \textbf{Agda (\texttt{Set})}: Standard developments use the proof-relevant \texttt{Set} hierarchy (with an optional \texttt{--prop} sort). With \texttt{--without-K} or \texttt{--cubical}, Agda is widely used for \textbf{Homotopy Type Theory (HoTT)}, where \emph{different proofs of equality carry structure}.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{Uniting ITP and ATP/SMT: Hammers \& Proof Reconstruction}
+Can we combine the \textbf{automation of ATP/SMT} with the \textbf{small-TCB trust of an ITP}?
+
+\vspace{0.2cm}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node[draw, rounded corners, fill=black!5, text width=2.2cm, align=center, font=\scriptsize] (goal)
+    {\textbf{ITP Subgoal}\\+ Premise Selection};
+  \node[draw, rounded corners, fill=black!5, text width=2.6cm, align=center, font=\scriptsize] (atp) at (3.35,0)
+    {\textbf{External ATP / SMT}\\(Vampire, E, Z3, cvc5)};
+  \node[draw, rounded corners, fill=black!12, text width=2.7cm, align=center, font=\scriptsize] (rec) at (6.95,0)
+    {\textbf{Proof Reconstruction}\\inside Trusted ITP Kernel};
+  \draw[->, thick] (goal) -- (atp);
+  \draw[->, thick] (atp) -- (rec);
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.2cm}
+\begin{itemize}
+  \item \textbf{Hammers} (popularized by Isabelle's \textbf{Sledgehammer}; also CoqHammer and Lean integrations) translate subgoals and selected library lemmas to external solvers in parallel.
+  \vspace{0.12cm}
+  \item \textbf{Preserving soundness}: In sound architectures using \emph{proof reconstruction} or \emph{certificate checking}, external ``UNSAT''/``Proved'' answers are not trusted blindly---the proof is reconstructed and re-checked inside the ITP's trusted kernel.
+\end{itemize}
+\end{frame}
+
+%------------------------------------------------------------
+\begin{frame}{The New Frontier: AI Agents and Autoformalization}
+LLMs excel at informal intuition and suggesting proof steps, yet frequently \textbf{hallucinate}. Pairing them with an ITP separates \emph{generation} from \emph{verification}:
+
+\vspace{-0.06cm}
+\begin{center}
+\begin{tikzpicture}[>=stealth]
+  \node[draw, rounded corners, fill=black!5, text width=3.2cm, align=center, font=\scriptsize] (ai)
+    {\textbf{AI / LLM Agent}\\Proposes lemmas, tactics, or terms};
+  \node[draw, rounded corners, fill=black!12, text width=3.4cm, align=center, font=\scriptsize] (ker) at (5.6,0)
+    {\textbf{ITP Trusted Kernel}\\Checks validity; returns exact errors/goals};
+  \draw[->, thick] ([yshift=0.18cm]ai.east) -- node[above, font=\tiny]{candidate proof} ([yshift=0.18cm]ker.west);
+  \draw[->, thick] ([yshift=-0.18cm]ker.west) -- node[below, font=\tiny]{compiler / goal feedback} ([yshift=-0.18cm]ai.east);
+\end{tikzpicture}
+\end{center}
+
+\vspace{-0.2cm}
+\begin{itemize}\small
+  \item \textbf{Kernel-checked verification}: Hallucinated proof steps are filtered out by a small, heavily scrutinized referee relative to the formal statement and accepted axioms (e.g., \textbf{AlphaProof}, \textbf{DeepSeek-Prover}).
+  \vspace{0.08cm}
+  \item \textbf{Autoformalization}: An active, difficult research problem---translating informal papers into formal statements and proofs.
+\end{itemize}
+
+\vspace{0.08cm}
+\begin{alertblock}{Remaining Bottleneck: Translation Fidelity}
+  The kernel checks that a formal proof is valid, \emph{not} that an autoformalized statement matches the original informal theorem (e.g., IMO 2024 problems were manually formalized by human expert).
+\end{alertblock}
+\end{frame}
+
+%============================================================
+\section{4. Live Demo in Agda}
+
+\begin{frame}{Live Coding in Agda: Seeing the Theory in Action}
+Let us switch to \textbf{Agda} to experience everything we discussed directly:
+
+\vspace{0.25cm}
+\begin{enumerate}
+  \item \textbf{Curry--Howard in Action}:
+    Proving propositional tautologies (\texttt{const}, \texttt{trans}) as typed functions, inspecting \emph{Goals} and \emph{Context} interactively.
+  \vspace{0.2cm}
+  \item \textbf{Dependent Types \& Induction}:
+    Defining $\mathbb{N}$, addition, and Martin-L\"of equality ($\equiv$); contrasting definitional equality ($0 + n \equiv n$) with inductive proofs ($n + 0 \equiv n$) via case splitting.
+  \vspace{0.2cm}
+  \item \textbf{Catching Cheating}:
+    Breaking coverage or termination---and watching Agda's type and termination checker reject the invalid ``proof.''
+  \vspace{0.2cm}
+  \item \textbf{Bonus (if time permits)}:
+    A constructive formalization of \textbf{Cantor's Theorem}.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}[standout]
+  Thank you.
+\end{frame}
+
+\end{document}
