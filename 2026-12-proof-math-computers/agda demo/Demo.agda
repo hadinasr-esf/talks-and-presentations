@@ -101,7 +101,7 @@ no-fixpoint : (b : Bool) → not b ≡ b → ⊥
 no-fixpoint true  ()
 no-fixpoint false ()
 
--- Dependent pair type (Σ / existential quantifier)
+-- Dependent pair type 
 data Σ (A : Set) (B : A → Set) : Set where
   _,_ : (x : A) → B x → Σ A B
 
@@ -109,5 +109,5 @@ data Σ (A : Set) (B : A → Set) : Set where
 cantor : {A : Set} (f : A → (A → Bool))
        → (∀ (P : A → Bool) → Σ A (λ a → ∀ x → f a x ≡ P x))
        → ⊥
-cantor f surj with surj (λ x → not (f x x))
+cantor f surj with surj
 ... | (a , eq) = no-fixpoint (f a a) (sym (eq a))
