@@ -9,16 +9,16 @@
 
 ## Abstract
 
-Can mathematical proofs be delegated to computers—and if so, how can we trust the machine's verdict? This talk traces the evolution of mechanized reasoning from Leibniz's *Characteristica Universalis* and *Calculus Ratiocinator* through algebraic logic (Boole), Frege's formal system, Hilbert's program, Gödel's completeness and incompleteness theorems, and the Church–Turing revolution.
+Can mathematical proofs be delegated to computers - and if so, how can we trust the machine's verdict? This talk traces the evolution of mechanized reasoning from Leibniz's *Characteristica Universalis* and *Calculus Ratiocinator* through algebraic logic (Boole), Frege's formal system, Hilbert's program, Gödel's completeness and incompleteness theorems, and the Church-Turing revolution.
 
-It then examines three core paradigms—Automated Theorem Proving (**ATP**), **SMT** solvers, and Interactive Theorem Proving (**ITP**)—alongside Floyd–Hoare logic, the Curry–Howard correspondence, dependent type theory, trusted computing bases (the de Bruijn criterion and LCF architecture), hammers, and LLM-based autoformalization. The presentation concludes with a live coding demonstration in **Agda**.
+It then examines three core paradigms - Automated Theorem Proving (**ATP**), **SMT** solvers, and Interactive Theorem Proving (**ITP**) - alongside Floyd–Hoare logic, the Curry-Howard correspondence, dependent type theory, trusted computing bases (the de Bruijn criterion and LCF architecture), hammers, and LLM-based autoformalization. The presentation concludes with a live coding demonstration in **Agda**.
 
 ## Outline
 
-1. **From Leibniz to Church and Turing** — Universal calculus, Boole, Frege, Hilbert's program, Gödel's theorems, Church–Turing thesis.
-2. **ATP, Formal Methods, and Curry–Howard** — Resolution, SAT/SMT solvers, Dijkstra & Floyd–Hoare logic, deductive verification, Curry–Howard dictionary.
-3. **Interactive Theorem Provers, Dependent Types, and AI** — TCB (de Bruijn / LCF), MLTT & CIC, soundness safeguards, comparing Agda/Rocq/Lean/Isabelle, hammers, autoformalization.
-4. **Live Demo in Agda** — Curry–Howard tautologies, induction on $\mathbb{N}$, termination/coverage checking, and Cantor's theorem.
+1. **From Leibniz to Church and Turing** - Universal calculus, Boole, Frege, Hilbert's program, Gödel's theorems, Church-Turing thesis.
+2. **ATP, Formal Methods, and Curry–Howard** - Resolution, SAT/SMT solvers, Dijkstra & Floyd-Hoare logic, deductive verification, Curry-Howard dictionary.
+3. **Interactive Theorem Provers, Dependent Types, and AI** - TCB (de Bruijn / LCF), MLTT & CIC, soundness safeguards, comparing Agda/Rocq/Lean/Isabelle, hammers, autoformalization.
+4. **Live Demo in Agda** - Curry-Howard tautologies, induction on $\mathbb{N}$, termination/coverage checking, and Cantor's theorem.
 
 ## Files
 
