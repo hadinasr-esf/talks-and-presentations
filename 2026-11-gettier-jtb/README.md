@@ -23,7 +23,6 @@ Edmund L. Gettier was a philosophy professor at Wayne State University who famou
 
 - [`slides.pdf`](./slides.pdf) — Compiled presentation slides
 - [`main.tex`](./main.tex) — LaTeX/Beamer source (`metropolis` theme)
-- [`logo.png`](./logo.png) — Title page logo asset
 
 ## References
 
