@@ -1,0 +1,243 @@
+\documentclass[10pt]{beamer}
+
+\usetheme[numbering=fraction]{metropolis}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{lmodern}
+\usepackage{stmaryrd}
+\usepackage{mathrsfs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\setbeamertemplate{frame footer}{\insertsection}
+
+\title{Is Justified True Belief Knowledge?}
+\subtitle{Edmund L.\ Gettier}
+\author{Hadi Nasr}
+\addtobeamertemplate{title page}{
+    \begin{tikzpicture}[remember picture, overlay]
+        \node[anchor=south west, xshift=0.88cm, yshift=2.8cm]
+            at (current page.south west)
+            {\includegraphics[width=1.1cm]{logo.png}};
+    \end{tikzpicture}
+}{}
+
+\institute{\vspace{1.4cm}
+Shahid Beheshti University \\
+Faculty of Mathematical Sciences\\
+Department of Mathematics\\
+Supervisor: Dr.\ Morteza Moniri
+}
+\date{November 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+%============================================================
+\section{1. The Traditional Analysis of Knowledge}
+
+\begin{frame}{The JTB Definition of Knowledge}
+\textbf{Standard Necessary and Sufficient Conditions}
+\begin{itemize}
+  \item Historically traced back to Plato (\textit{Theaetetus} 201, \textit{Meno} 98).
+  \item Formulated as definition \textbf{(a)}:
+  \[
+    S \text{ knows that } P \iff
+    \begin{cases}
+      \text{(i)}   & P \text{ is true,} \\
+      \text{(ii)}  & S \text{ believes that } P, \text{ and} \\
+      \text{(iii)} & S \text{ is justified in believing that } P.
+    \end{cases}
+  \]
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Related Formulations in Epistemology}
+\begin{itemize}
+  \item \textbf{Roderick Chisholm (1957)} --- Definition \textbf{(b)}:
+    \begin{itemize}
+      \item[(i)] $S$ accepts $P$,
+      \item[(ii)] $S$ has adequate evidence for $P$, and
+      \item[(iii)] $P$ is true.
+    \end{itemize}
+  \vspace{0.3cm}
+  \item \textbf{A.\ J.\ Ayer (1956)} --- Definition \textbf{(c)}:
+    \begin{itemize}
+      \item[(i)] $P$ is true,
+      \item[(ii)] $S$ is sure that $P$ is true, and
+      \item[(iii)] $S$ has the right to be sure that $P$ is true.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Gettier's Central Thesis}
+\begin{itemize}
+  \item \textbf{Claim}: Definition \textbf{(a)} is \textbf{false}.
+  \item The three JTB conditions are \emph{not sufficient} for $S$ knowing that $P$.
+  \item The same counterexamples refute \textbf{(b)} and \textbf{(c)} when replacing ``is justified in believing that'' with:
+    \begin{itemize}
+      \item ``has adequate evidence for'' (Chisholm), or
+      \item ``has the right to be sure that'' (Ayer).
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%============================================================
+\section{2. Two Preliminary Principles}
+
+\begin{frame}{Principle 1: Fallibilism of Justification}
+\begin{itemize}
+  \item Consider the sense of ``justified'' required as a necessary condition for knowledge.
+  \item \textbf{Key observation}: A person can be \emph{justified} in believing a proposition that is in fact \textbf{false}.
+  \item Strong, reasonable evidence does not guarantee truth.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Principle 2: Closure Under Logical Entailment}
+\begin{itemize}
+  \item For any propositions $P$ and $Q$, suppose:
+    \begin{enumerate}
+      \item $S$ is justified in believing $P$,
+      \item $P$ entails $Q$ ($P \models Q$), and
+      \item $S$ deduces $Q$ from $P$ and accepts $Q$ as a result.
+    \end{enumerate}
+  \item \textbf{Conclusion}: $S$ is justified in believing $Q$.
+  \item Justification is preserved under competent deduction.
+\end{itemize}
+\end{frame}
+
+%============================================================
+\section{3. Counterexample I: The Job and Ten Coins}
+
+\begin{frame}{Case I: Setup and Evidence}
+\begin{itemize}
+  \item Smith and Jones have applied for a certain job.
+  \item Smith has strong evidence for proposition \textbf{(d)}:
+    \begin{quote}
+      \textbf{(d)} Jones is the man who will get the job, and Jones has ten coins in his pocket.
+    \end{quote}
+  \item \textbf{Smith's evidence}:
+    \begin{itemize}
+      \item The company president assured Smith that Jones would be selected.
+      \item Smith counted the coins in Jones's pocket ten minutes ago.
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Case I: Logical Deduction}
+\begin{itemize}
+  \item Proposition \textbf{(d)} logically entails proposition \textbf{(e)}:
+    \begin{quote}
+      \textbf{(e)} The man who will get the job has ten coins in his pocket.
+    \end{quote}
+  \item Smith recognizes this entailment and accepts \textbf{(e)} on the grounds of \textbf{(d)}.
+  \item By \textbf{Principle 2}, Smith is clearly \emph{justified} in believing \textbf{(e)}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Case I: Reality and Evaluation}
+\begin{itemize}
+  \item \textbf{Hidden reality}: Unknown to Smith, \emph{Smith himself} will get the job, and \emph{Smith himself} happens to have ten coins in his pocket.
+  \item Thus, \textbf{(d)} is \textbf{false}, while \textbf{(e)} is \textbf{true}.
+  \item \textbf{Checking JTB for (e)}:
+    \begin{itemize}
+      \item[(i)] \textbf{(e)} is true;
+      \item[(ii)] Smith believes \textbf{(e)};
+      \item[(iii)] Smith is justified in believing \textbf{(e)}.
+    \end{itemize}
+  \item Yet Smith \textbf{does not know} \textbf{(e)} (he has no idea how many coins are in his own pocket).
+\end{itemize}
+\end{frame}
+
+%============================================================
+\section{4. Counterexample II: Ford and Barcelona}
+
+\begin{frame}{Case II: Setup and Evidence}
+\begin{itemize}
+  \item Smith has strong evidence for proposition \textbf{(f)}:
+    \begin{quote}
+      \textbf{(f)} Jones owns a Ford.
+    \end{quote}
+  \item \textbf{Smith's evidence}:
+    \begin{itemize}
+      \item Jones has always owned a Ford within Smith's memory.
+      \item Jones just offered Smith a ride while driving a Ford.
+    \end{itemize}
+  \item Smith also has a friend Brown, of whose whereabouts Smith is totally ignorant.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Case II: Disjunctive Deductions}
+\begin{itemize}
+  \item Smith picks three random place-names and constructs three disjunctions entailed by \textbf{(f)}:
+    \begin{itemize}
+      \item[\textbf{(g)}] Either Jones owns a Ford, or Brown is in Boston;
+      \item[\textbf{(h)}] Either Jones owns a Ford, or Brown is in Barcelona;
+      \item[\textbf{(i)}] Either Jones owns a Ford, or Brown is in Brest-Litovsk.
+    \end{itemize}
+  \item Smith sees the entailments from \textbf{(f)} and accepts \textbf{(g)}, \textbf{(h)}, and \textbf{(i)}.
+  \item By \textbf{Principle 2}, Smith is completely \emph{justified} in believing \textbf{(h)}.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Case II: Coincidence and Evaluation}
+\begin{itemize}
+  \item \textbf{Hidden reality}:
+    \begin{enumerate}
+      \item Jones does \emph{not} own a Ford (he is driving a rented car).
+      \item By sheer coincidence, Brown actually happens to be in \textbf{Barcelona}.
+    \end{enumerate}
+  \item \textbf{Checking JTB for (h)}:
+    \begin{itemize}
+      \item[(i)] \textbf{(h)} is true (because Brown is in Barcelona);
+      \item[(ii)] Smith believes \textbf{(h)};
+      \item[(iii)] Smith is justified in believing \textbf{(h)}.
+    \end{itemize}
+  \item Yet Smith \textbf{does not know} \textbf{(h)} (he has no idea where Brown is).
+\end{itemize}
+\end{frame}
+
+%============================================================
+\section{5. Conclusion and Comparison}
+
+\begin{frame}{Comparison of the Two Counterexamples}
+\scriptsize
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabular}{p{2.2cm} p{3.6cm} p{3.6cm}}
+\textbf{Feature} & \textbf{Case I (Coins)} & \textbf{Case II (Ford)} \\ \midrule
+Justified false belief & \textbf{(d)} Jones gets the job \& has 10 coins & \textbf{(f)} Jones owns a Ford \\
+Deduced proposition & \textbf{(e)} Job winner has 10 coins & \textbf{(h)} Jones owns a Ford $\lor$ Brown in Barcelona \\
+Why it is true & Smith gets the job \& has 10 coins & Brown happens to be in Barcelona \\
+Why not knowledge & Truth is disconnected from Smith's evidence & Pure epistemic luck / coincidence \\
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Conclusion and Epistemological Impact}
+\begin{itemize}
+  \item \textbf{Result}: Justified true belief is \emph{not} sufficient for knowledge.
+  \item Definitions \textbf{(a)}, \textbf{(b)} (Chisholm), and \textbf{(c)} (Ayer) all fail against Gettier cases.
+  \item \textbf{Post-Gettier Problem}: What fourth condition must be added to JTB to block accidental truth?
+    \begin{itemize}
+      \item No false lemmas?
+      \item Causal connection / tracking truth?
+      \item Reliabilism or virtue epistemology?
+    \end{itemize}
+\end{itemize}
+\end{frame}
+
+%============================================================
+
+\begin{frame}[standout]
+  Thank you.
+\end{frame}
+
+\end{document}
