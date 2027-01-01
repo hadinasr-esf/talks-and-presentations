@@ -1,4 +1,4 @@
-module demo where
+module Demo where
 
 ------------------------------------------------------------------------
 -- 1. Curry--Howard in Action (Propositional Logic as Types)
