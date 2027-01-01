@@ -109,5 +109,5 @@ data Σ (A : Set) (B : A → Set) : Set where
 cantor : {A : Set} (f : A → (A → Bool))
        → (∀ (P : A → Bool) → Σ A (λ a → ∀ x → f a x ≡ P x))
        → ⊥
-cantor f surj with surj
+cantor f surj with surj (λ x → not (f x x))
 ... | (a , eq) = no-fixpoint (f a a) (sym (eq a))
